@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.bpareja.pomodorotec">
+
+    <!-- Permisos necesarios -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <!-- Para widgets -->
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_pomodoro"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_pomodoro_round"
+        android:supportsRtl="true"
+        android:usesCleartextTraffic="false"
+        android:theme="@style/Theme.PomodoroTec"
+        tools:targetApi="33"
+        tools:ignore="HardcodedDebugMode">
+
+        <!-- Actividad principal -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.PomodoroTec">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Servicio Wear OS -->
+        <service
+            android:name=".ActionReceiverService"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.google.android.gms.wearable.DATA_CHANGED" />
+            </intent-filter>
+        </service>
+
+        <!-- Receiver para acciones de notificación -->
+        <receiver
+            android:name=".PomodoroReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="PAUSE_TIMER" />
+                <action android:name="RESUME_TIMER" />
+                <action android:name="SKIP_BREAK" />
+                <action android:name="END_TIMER" />
+                <!-- Acción para notificación que se cancela -->
+                <action android:name="NOTIFICATION_DISMISS" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Provider del Widget -->
+        <receiver
+            android:name=".PomodoroWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/pomodoro_widget_info" />
+        </receiver>
+
+    </application>
+</manifest>
+
